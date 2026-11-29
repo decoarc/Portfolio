@@ -1,6 +1,7 @@
 import type { Project } from '../../types.ts'
 import { localEmailClient } from './local-email-client.ts'
 import { mapAreas } from './map-areas.ts'
+import { nexus } from './nexus.ts'
 import { portfolio } from './portfolio.ts'
 import { theAbyss } from './the-abyss.ts'
 
@@ -10,6 +11,7 @@ import { theAbyss } from './the-abyss.ts'
  */
 export const projectsEn: Project[] = [
   portfolio,
+  nexus,
   theAbyss,
   mapAreas,
   localEmailClient,

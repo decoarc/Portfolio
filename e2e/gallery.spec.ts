@@ -15,7 +15,7 @@ test('a home mostra 3 projetos e "View all" abre a galeria com todos', async ({
   await expect(
     page.getByRole('heading', { level: 1, name: 'Personal projects' }),
   ).toBeFocused()
-  await expect(page.locator('[data-motion="card"]')).toHaveCount(4)
+  await expect(page.locator('[data-motion="card"]')).toHaveCount(5)
 })
 
 test('o case fora da home volta para o cartão na galeria', async ({ page }) => {
