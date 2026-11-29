@@ -114,12 +114,20 @@ export const sitePt: SiteContent = {
           'PHP',
           'Elixir',
           'Phoenix',
+          'FastAPI',
           'REST APIs',
         ],
       },
       {
         name: 'Bancos de dados',
-        items: ['MySQL', 'PostgreSQL', 'PostGIS', 'SQLite', 'MongoDB'],
+        items: [
+          'MySQL',
+          'PostgreSQL',
+          'PostGIS',
+          'SQLite',
+          'MongoDB',
+          'BigQuery',
+        ],
       },
       {
         name: 'Cloud, DevOps e entrega',

@@ -103,16 +103,29 @@ export function CaseStudyRoute() {
 
         <div className={styles.text}>
           <p className={styles.summary}>{project.summary}</p>
-          {project.cover && (
-            <img
-              className={styles.cover}
-              src={assetUrl(project.cover.src)}
-              alt={project.cover.alt}
-              width={project.cover.width}
-              height={project.cover.height}
-              loading="eager"
-            />
-          )}
+          {project.cover &&
+            (project.cover.caption ? (
+              <figure className={styles.coverFigure}>
+                <img
+                  className={styles.cover}
+                  src={assetUrl(project.cover.src)}
+                  alt={project.cover.alt}
+                  width={project.cover.width}
+                  height={project.cover.height}
+                  loading="eager"
+                />
+                <figcaption>{project.cover.caption}</figcaption>
+              </figure>
+            ) : (
+              <img
+                className={styles.cover}
+                src={assetUrl(project.cover.src)}
+                alt={project.cover.alt}
+                width={project.cover.width}
+                height={project.cover.height}
+                loading="eager"
+              />
+            ))}
           {project.sections.map((section) => (
             <section key={section.heading} className={styles.section}>
               <h2 className={styles.sectionTitle}>{section.heading}</h2>

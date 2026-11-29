@@ -108,7 +108,7 @@ describe('rotas por locale', () => {
         await screen.findByRole('heading', { level: 1, name: title }),
       ).toBeVisible()
       expect(document.documentElement.lang).toBe(lang)
-      expect(screen.getAllByRole('listitem')).toHaveLength(4)
+      expect(screen.getAllByRole('listitem')).toHaveLength(5)
     },
   )
 

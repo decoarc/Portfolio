@@ -22,6 +22,8 @@ export interface ProjectCover {
   height: number
   /** Miniatura 800×600 (4:3); a capa guarda a proporção da captura. */
   thumbSrc?: string
+  /** Legenda no case, como a das figuras. O cartão não mostra. */
+  caption?: string
 }
 /** Imagem dentro de uma seção do case study, com legenda. */
 export interface CaseFigure {
