@@ -185,7 +185,16 @@ describe('trajetória e ferramentas', () => {
       ],
       ['MySQL', 'PostgreSQL', 'PostGIS', 'SQLite', 'MongoDB', 'BigQuery'],
       ['GCP', 'Azure', 'Docker', 'Git', 'Playwright'],
-      ['Rust', 'Tauri', 'C++', 'C#', '.NET', 'WPF'],
+      [
+        'Rust',
+        'Tauri',
+        'C++',
+        'C#',
+        '.NET',
+        'WPF',
+        'Kotlin',
+        'Jetpack Compose',
+      ],
     ])
   })
 
