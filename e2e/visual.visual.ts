@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { VIEWPORTS } from './routes.ts'
 
 /**
- * Regressão visual: hero, #work, #contact e o case /work/map-areas, nos dois
+ * Regressão visual: hero, #trajectory, #tools, #work, #activity, #contact e o case /work/map-areas, nos dois
  * idiomas e nos três viewports. Baselines em e2e/visual.visual.ts-snapshots/.
  * Regrave com `pnpm test:visual:update` só quando a mudança visual for pedida.
  */
@@ -16,6 +16,9 @@ const PARTS = [
   { part: 'trajectory', selector: '#trajectory' },
   { part: 'tools', selector: '#tools' },
   { part: 'work', selector: '#work' },
+  // Estável só porque o build local, sem token, usa o contributions.json
+  // commitado (scripts/contributions.ts).
+  { part: 'activity', selector: '#activity' },
   { part: 'contact', selector: '#contact' },
 ] as const
 

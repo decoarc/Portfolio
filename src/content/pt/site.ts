@@ -39,6 +39,7 @@ export const sitePt: SiteContent = {
       trajectory: 'Trajetória',
       tools: 'Ferramentas',
       work: 'Projetos pessoais',
+      activity: 'Atividade',
       approach: 'Abordagem',
       about: 'Sobre',
       interests: 'Interesses',
@@ -145,6 +146,35 @@ export const sitePt: SiteContent = {
     description:
       'Todos os projetos pessoais de André Arcodaci, desenvolvedor full stack no Brasil, com case studies de trabalhos verificados.',
     backToHome: 'Voltar ao início',
+  },
+  activity: {
+    label: 'Atividade',
+    intro:
+      'Contribuições no GitHub nos últimos doze meses, atualizadas todo dia.',
+    total: '{count} contribuições no último ano',
+    months: [
+      'Jan',
+      'Fev',
+      'Mar',
+      'Abr',
+      'Mai',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Set',
+      'Out',
+      'Nov',
+      'Dez',
+    ],
+    weekdays: ['Seg', 'Qua', 'Sex'],
+    day: {
+      none: 'Nenhuma contribuição em {date}',
+      one: '1 contribuição em {date}',
+      other: '{count} contribuições em {date}',
+    },
+    less: 'Menos',
+    more: 'Mais',
+    profile: 'Ver perfil',
   },
   approach: {
     label: 'Abordagem',

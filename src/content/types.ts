@@ -6,6 +6,7 @@ export type HomeSectionId =
   | 'trajectory'
   | 'tools'
   | 'work'
+  | 'activity'
   | 'approach'
   | 'about'
   | 'interests'
@@ -145,6 +146,22 @@ export interface SiteContent {
     /** `description` do `<head>` da galeria. */
     description: string
     backToHome: string
+  }
+  /** Atividade: o calendário de contribuições do GitHub (dados no build). */
+  activity: {
+    label: string
+    intro: string
+    /** Frase do total; `{count}` vira o número formatado no idioma. */
+    total: string
+    /** Jan…Dez, abreviados, na ordem. */
+    months: string[]
+    /** Rótulos das linhas de segunda, quarta e sexta. */
+    weekdays: [string, string, string]
+    /** Dica ao passar o mouse num dia; `{count}` e `{date}` são trocados. */
+    day: { none: string; one: string; other: string }
+    less: string
+    more: string
+    profile: string
   }
   approach: { label: string; intro: string; items: ApproachItem[] }
   about: { label: string; lead: string; body: string }

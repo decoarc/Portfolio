@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/assert-no-mock.ts && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts",
+    "build": "node scripts/assert-no-mock.ts && node scripts/contributions.ts && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.ts",
     "build:preview": "node scripts/assert-no-mock.ts --allow-mock && tsc -b && vite build --mode preview && vite build --ssr src/entry-server.tsx --outDir dist-ssr --mode preview && node scripts/prerender.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
