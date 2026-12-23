@@ -4,6 +4,12 @@ on:
   push:
     branches: [pages]
   workflow_dispatch:
+  # Todo dia às 06:00 UTC (03:00 em Brasília): refaz o build da branch pages
+  # para a seção Atividade buscar o calendário de contribuições do dia.
+  # O GitHub só agenda a partir da branch padrão (main), por isso o checkout
+  # abaixo escolhe pages quando o gatilho é o agendamento.
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
@@ -19,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'pages' || github.ref }}
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -31,6 +39,10 @@ jobs:
         env:
           VITE_BASE_PATH: /Portfolio/
           VITE_SITE_ORIGIN: https://decoarc.github.io/Portfolio
+          # scripts/contributions.ts: o GITHUB_TOKEN do job lê o calendário
+          # público. GH_CONTRIB_TOKEN (opcional, PAT do dono) tem prioridade.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_CONTRIB_TOKEN: ${{ secrets.GH_CONTRIB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

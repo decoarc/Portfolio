@@ -72,6 +72,7 @@ describe('rotas por locale', () => {
       'Trajectory',
       'Tools',
       'Personal projects',
+      'Activity',
       'Approach',
       'Interests',
       'About',

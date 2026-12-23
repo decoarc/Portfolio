@@ -1,7 +1,9 @@
+import { contributions } from '../content/contributions.ts'
 import { CoverStrip } from '../components/CoverStrip/index.ts'
 import type { HomeSectionId } from '../content/types.ts'
 import { Opening } from '../motion/Opening.tsx'
 import { Reveal } from '../motion/Reveal.tsx'
+import { Activity } from '../sections/Activity/index.ts'
 import { About } from '../sections/About/index.ts'
 import { Approach } from '../sections/Approach/index.ts'
 import { Contact } from '../sections/Contact/index.ts'
@@ -17,7 +19,8 @@ import { useRouteHead } from './useRouteHead.ts'
 
 /**
  * A home: frontispício, índice e as seções numeradas na ordem do índice —
- * trajetória e ferramentas primeiro, depois os projetos pessoais.
+ * trajetória e ferramentas primeiro, depois os projetos pessoais e a
+ * atividade no GitHub.
  */
 export function HomeRoute() {
   const locale = useLocale()
@@ -52,6 +55,13 @@ export function HomeRoute() {
         projects={projects}
         locale={locale}
         labels={{ projectType: site.projectType, links: site.links }}
+      />
+      <Activity
+        index={numberOf('activity')}
+        copy={site.activity}
+        calendar={contributions}
+        locale={locale}
+        externalHint={site.links.externalHint}
       />
       {sections.includes('approach') && (
         <Approach index={numberOf('approach')} copy={site.approach} />

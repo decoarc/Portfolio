@@ -1,0 +1,185 @@
+/* Atividade: o calendário do GitHub em tinta de acento sobre a folha. Os
+   quatro níveis misturam o acento com a superfície; o vazio é o filete
+   apagado. Sem motion. */
+
+.activity {
+  border-top: 2px solid var(--ink);
+}
+
+/* `minmax(0, 1fr)`: a grade larga não pode alargar a figura (e a página).
+   `relative`: a dica de cada dia se posiciona nela. */
+.figure {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+/* Abaixo de 600px a grade não encolhe mais: corta pela esquerda e fica a
+   parte mais recente (`flex-end`; com espaço sobrando, a margem automática
+   da grade a encosta à esquerda). */
+.frame {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.graph {
+  flex: none;
+  display: grid;
+  grid-template-columns: max-content repeat(var(--weeks), minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  min-width: 600px;
+  max-width: 960px;
+  margin-right: auto;
+}
+
+.month,
+.weekday {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.month {
+  grid-row: 1;
+  padding-bottom: 4px;
+}
+
+.weekday {
+  grid-column: 1;
+  align-self: center;
+  padding-right: 8px;
+}
+
+.cell,
+.swatch {
+  --level-0: color-mix(in srgb, var(--rule) 28%, var(--surface));
+  --level-1: color-mix(in srgb, var(--accent) 28%, var(--surface));
+  --level-2: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --level-3: color-mix(in srgb, var(--accent) 76%, var(--surface));
+  --level-4: var(--accent);
+  border-radius: 2px;
+  background: var(--level-0);
+}
+
+.cell {
+  aspect-ratio: 1;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+}
+
+.cell[data-level='1'],
+.swatch[data-level='1'] {
+  background: var(--level-1);
+}
+.cell[data-level='2'],
+.swatch[data-level='2'] {
+  background: var(--level-2);
+}
+.cell[data-level='3'],
+.swatch[data-level='3'] {
+  background: var(--level-3);
+}
+.cell[data-level='4'],
+.swatch[data-level='4'] {
+  background: var(--level-4);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.total {
+  margin-right: auto;
+  color: var(--ink);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend .swatch:first-child {
+  margin-left: 4px;
+}
+.legend .swatch:last-child {
+  margin-right: 4px;
+}
+
+/* Dica do dia: etiqueta de tinta acima do quadrado, sem motion. Perto das
+   bordas da figura ela encosta no dia pelo lado de dentro, para não sair da
+   página. */
+.tip {
+  position: absolute;
+  z-index: 1;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 6px));
+}
+
+.tip[data-align='start'] {
+  transform: translate(-8px, calc(-100% - 6px));
+}
+
+.tip[data-align='end'] {
+  transform: translate(calc(-100% + 8px), calc(-100% - 6px));
+}
+
+.cell:hover {
+  outline: 1px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* Alto contraste: o sistema apagaria os fundos. Cheio para quem contribuiu,
+   contorno para o vazio, nas cores de sistema. */
+@media (forced-colors: active) {
+  .frame {
+    border-color: CanvasText;
+  }
+
+  .cell,
+  .swatch {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .cell[data-level='0'],
+  .swatch[data-level='0'] {
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+
+  .tip {
+    border: 1px solid CanvasText;
+  }
+}
