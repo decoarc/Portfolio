@@ -185,6 +185,10 @@
 
 /* Figura da seção: a imagem na largura da medida, como a capa, e a legenda
    em mono, curta, logo abaixo. */
+.coverFigure {
+  margin: 0;
+}
+
 .figure {
   margin: clamp(20px, 3vh, 32px) 0 0;
 }
@@ -197,6 +201,7 @@
   border: 1px solid var(--rule);
 }
 
+.coverFigure figcaption,
 .figure figcaption {
   margin-top: 10px;
   font-family: var(--font-mono);

@@ -74,6 +74,37 @@ describe('case study', () => {
     }
   })
 
+  it('/work/nexus: capa com legenda, figura com legenda e repositório', async () => {
+    const { site } = contentByLocale.en
+    const project = projectOf('en', 'nexus')
+    renderAt('/work/nexus')
+    await screen.findByRole('heading', { level: 1, name: 'Nexus' })
+    const cover = screen.getByRole('img', { name: project.cover?.alt })
+    expect(cover).toHaveAttribute('loading', 'eager')
+    expect(cover.closest('figure')).toHaveTextContent(
+      project.cover?.caption ?? '',
+    )
+    const [figure] = project.sections.flatMap((s) => s.figures ?? [])
+    const img = screen.getByRole('img', { name: figure?.alt })
+    expect(img.closest('figure')).toHaveTextContent(figure?.caption ?? '')
+    expect(
+      screen.getByRole('link', {
+        name: `${site.links.labels.repo} ${site.links.externalHint}`,
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/decoarc/Nexus-Transaction-Intelligence-Platform',
+    )
+  })
+
+  it('/work/map-areas: capa sem legenda fica fora de <figure>', async () => {
+    const project = projectOf('en', 'map-areas')
+    renderAt('/work/map-areas')
+    await screen.findByRole('heading', { level: 1, name: 'Map Areas' })
+    const cover = screen.getByRole('img', { name: project.cover?.alt })
+    expect(cover.closest('figure')).toBeNull()
+  })
+
   it('/work/map-areas: sem aviso, capa, demo e repositório', async () => {
     const { site } = contentByLocale.en
     const project = projectOf('en', 'map-areas')
@@ -100,7 +131,7 @@ describe('case study', () => {
     ).toHaveAttribute('href', 'https://github.com/decoarc/geo-areas-php')
   })
 
-  it('/pt/work/map-areas: título e seções em PT, volta para a ficha em /pt', async () => {
+  it('/pt/work/map-areas (fora da home): título e seções em PT, volta para o cartão na galeria em /pt', async () => {
     const { site } = contentByLocale.pt
     const project = projectOf('pt', 'map-areas')
     renderAt('/pt/work/map-areas')
@@ -116,7 +147,7 @@ describe('case study', () => {
     expect(screen.getByText(project.summary)).toBeVisible()
     expect(
       screen.getByRole('link', { name: site.caseStudy.backToWork }),
-    ).toHaveAttribute('href', '/pt#work-map-areas')
+    ).toHaveAttribute('href', '/pt/projects#work-map-areas')
   })
 
   it('/work/portfolio (primeiro da lista): volta para a ficha na home', async () => {
@@ -128,13 +159,13 @@ describe('case study', () => {
     ).toHaveAttribute('href', '/#work-portfolio')
   })
 
-  it('/work/map-areas: volta para a ficha do projeto', async () => {
+  it('/work/map-areas (fora da home): volta para o cartão na galeria', async () => {
     renderAt('/work/map-areas')
     expect(
       await screen.findByRole('link', {
         name: contentByLocale.en.site.caseStudy.backToWork,
       }),
-    ).toHaveAttribute('href', '/#work-map-areas')
+    ).toHaveAttribute('href', '/projects#work-map-areas')
   })
 
   it('/work/local-email-client (fora da home): volta para o cartão na galeria', async () => {

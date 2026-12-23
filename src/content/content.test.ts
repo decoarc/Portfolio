@@ -173,10 +173,28 @@ describe('trajetória e ferramentas', () => {
         'React Three Fiber',
         'Leaflet',
       ],
-      ['Node.js', 'Express', 'Python', 'PHP', 'Elixir', 'Phoenix', 'REST APIs'],
-      ['MySQL', 'PostgreSQL', 'PostGIS', 'SQLite', 'MongoDB'],
+      [
+        'Node.js',
+        'Express',
+        'Python',
+        'PHP',
+        'Elixir',
+        'Phoenix',
+        'FastAPI',
+        'REST APIs',
+      ],
+      ['MySQL', 'PostgreSQL', 'PostGIS', 'SQLite', 'MongoDB', 'BigQuery'],
       ['GCP', 'Azure', 'Docker', 'Git', 'Playwright'],
-      ['Rust', 'Tauri', 'C++', 'C#', '.NET', 'WPF'],
+      [
+        'Rust',
+        'Tauri',
+        'C++',
+        'C#',
+        '.NET',
+        'WPF',
+        'Kotlin',
+        'Jetpack Compose',
+      ],
     ])
   })
 
