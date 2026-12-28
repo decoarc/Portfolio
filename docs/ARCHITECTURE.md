@@ -162,6 +162,23 @@ de tipos do Node (sem flag desde o Node 22.18 / 23.6); por isso
 `engines.node` é `>=22.18`. O `.node-version` (`24`) fixa o Node do
 Cloudflare Pages, cuja imagem padrão pode ser mais antiga que esse piso.
 
+## Deploy diário
+
+O calendário da seção Atividade é buscado no build (`scripts/contributions.ts`).
+O Worker `workers/daily-deploy` chama o deploy hook do Cloudflare Pages todo dia
+às 06:00 UTC para refazer esse build. Configuração, uma vez só:
+
+1. No projeto do Pages, criar um deploy hook para a branch `main`.
+2. No mesmo projeto, cadastrar `GH_CONTRIB_TOKEN` (token do GitHub) como secret
+   de produção. Sem ele, ou se a API falhar, **o build de produção falha** e o
+   último deploy continua no ar. Previews e builds locais usam o JSON commitado.
+3. Publicar o Worker e cadastrar a URL do hook, que deve ser tratada como senha:
+
+```bash
+pnpm dlx wrangler deploy -c workers/daily-deploy/wrangler.jsonc
+pnpm dlx wrangler secret put DEPLOY_HOOK_URL -c workers/daily-deploy/wrangler.jsonc
+```
+
 ## Scripts
 
 | Script                        | O que faz                                                                  |

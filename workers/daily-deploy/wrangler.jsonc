@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-daily-deploy",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  // Só o agendamento: sem URL pública.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Todo dia às 06:00 UTC (03:00 em Brasília).
+  "triggers": { "crons": ["0 6 * * *"] },
+  "observability": { "enabled": true },
+}
